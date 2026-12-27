@@ -34,7 +34,7 @@ export async function verifyGoogleToken(
     // Verify the token
     const ticket = await client.verifyIdToken({
       idToken,
-      audience: config.googleClientId,
+      audience: [config.googleClientId],
     });
 
     const payload = ticket.getPayload();
